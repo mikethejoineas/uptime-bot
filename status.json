@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T19:13:47+00:00",
+ "updated": "2026-11-30T19:18:09+00:00",
  "sites": {
   "631eb72c45fa": {
    "name": "thissitedoesnotexist12345.com",
@@ -7,6 +7,7 @@
    "reason": "URLError: <urlopen error [Errno -2] Name or service not known>",
    "since": "2026-11-30T19:13:47+00:00",
    "history": [
+    0,
     0
    ]
   }
