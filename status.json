@@ -1,14 +1,40 @@
 {
- "updated": "2026-11-30T19:18:09+00:00",
+ "updated": "2026-11-30T19:21:43+00:00",
  "sites": {
-  "631eb72c45fa": {
-   "name": "thissitedoesnotexist12345.com",
+  "7dc486696c35": {
+   "name": "Fake Testing",
    "status": "down",
    "reason": "URLError: <urlopen error [Errno -2] Name or service not known>",
-   "since": "2026-11-30T19:13:47+00:00",
+   "since": "2026-11-30T19:21:43+00:00",
    "history": [
-    0,
     0
+   ]
+  },
+  "d43e033aeeac": {
+   "name": "Barrel FX LLC",
+   "status": "up",
+   "reason": "",
+   "since": "2026-11-30T19:21:43+00:00",
+   "history": [
+    1
+   ]
+  },
+  "d162fe65afd3": {
+   "name": "Pickle Me Happy",
+   "status": "up",
+   "reason": "",
+   "since": "2026-11-30T19:21:43+00:00",
+   "history": [
+    1
+   ]
+  },
+  "754a668f89f3": {
+   "name": "Merchandise Paradise",
+   "status": "up",
+   "reason": "",
+   "since": "2026-11-30T19:21:43+00:00",
+   "history": [
+    1
    ]
   }
  }
