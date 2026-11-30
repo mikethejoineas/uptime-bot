@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website Status</title>
+<style>
+  :root { --bg:#f5f6f8; --card:#fff; --text:#1a1d21; --muted:#6b7280; --line:#e5e7eb; --up:#16a34a; --down:#dc2626; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1115; --card:#181b21; --text:#e8eaed; --muted:#9aa0a6; --line:#2a2e36; --up:#22c55e; --down:#ef4444; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 16px; }
+  .banner { padding: 16px 18px; border-radius: 12px; color:#fff; font-weight:600; margin-bottom: 20px; }
+  .banner.ok { background: var(--up); } .banner.bad { background: var(--down); } .banner.wait { background:#6b7280; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:12px; }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .name { font-weight:600; word-break: break-word; }
+  .pill { font-size:12px; font-weight:700; color:#fff; padding:3px 10px; border-radius:999px; white-space:nowrap; }
+  .pill.up { background:var(--up); } .pill.down { background:var(--down); }
+  .bars { display:flex; gap:2px; height:26px; margin:12px 0 6px; align-items:stretch; }
+  .bars span { flex:1; border-radius:2px; min-width:1px; }
+  .bars .u { background:var(--up); } .bars .d { background:var(--down); } .bars .e { background:var(--line); }
+  .meta { font-size:12px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; }
+  .foot { text-align:center; font-size:12px; color:var(--muted); margin-top:18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Website Status</h1>
+  <div id="banner" class="banner wait">Loading…</div>
+  <div id="list"></div>
+  <div class="foot" id="foot"></div>
+</div>
+<script>
+function ago(iso) {
+  var s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+  if (s < 90) return "just now";
+  if (s < 3600) return Math.round(s / 60) + " min ago";
+  if (s < 86400) return Math.round(s / 3600) + " hr ago";
+  return Math.round(s / 86400) + " days ago";
+}
+function el(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function render(data) {
+  var sites = Object.values(data.sites || {});
+  var list = document.getElementById("list");
+  list.textContent = "";
+  var down = sites.filter(function (s) { return s.status === "down"; }).length;
+  var banner = document.getElementById("banner");
+  if (!sites.length) { banner.className = "banner wait"; banner.textContent = "No sites yet"; }
+  else if (down === 0) { banner.className = "banner ok"; banner.textContent = "All systems operational"; }
+  else { banner.className = "banner bad"; banner.textContent = down + " of " + sites.length + " site" + (sites.length > 1 ? "s" : "") + " down"; }
+
+  sites.sort(function (a, b) { return (a.status === "down" ? 0 : 1) - (b.status === "down" ? 0 : 1) || a.name.localeCompare(b.name); });
+  sites.forEach(function (s) {
+    var card = el("div", "card");
+    var row = el("div", "row");
+    row.appendChild(el("div", "name", s.name));
+    row.appendChild(el("div", "pill " + s.status, s.status === "up" ? "UP" : "DOWN"));
+    card.appendChild(row);
+
+    var bars = el("div", "bars");
+    var h = s.history || [];
+    var SLOTS = 60, recent = h.slice(-SLOTS);
+    for (var i = 0; i < SLOTS - recent.length; i++) bars.appendChild(el("span", "e"));
+    recent.forEach(function (v) { bars.appendChild(el("span", v ? "u" : "d")); });
+    card.appendChild(bars);
+
+    var pct = h.length ? (h.reduce(function (a, b) { return a + b; }, 0) / h.length * 100).toFixed(2) : "–";
+    var meta = el("div", "meta");
+    meta.appendChild(el("span", "", pct + "% uptime (last " + Math.round(h.length * 5 / 60) + " hrs)"));
+    meta.appendChild(el("span", "", (s.status === "up" ? "Up" : "Down") + " since " + ago(s.since)));
+    card.appendChild(meta);
+    list.appendChild(card);
+  });
+  document.getElementById("foot").textContent = data.updated ? "Last checked " + ago(data.updated) + " · refreshes automatically" : "";
+}
+function load() {
+  fetch("status.json?t=" + Date.now()).then(function (r) { return r.json(); }).then(render).catch(function () {
+    var b = document.getElementById("banner"); b.className = "banner wait"; b.textContent = "Waiting for first check…";
+  });
+}
+load(); setInterval(load, 60000);
+</script>
+</body>
+</html>
