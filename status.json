@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T00:16:28+00:00",
+ "updated": "2026-12-07T08:20:20+00:00",
  "sites": {
   "7dc486696c35": {
    "name": "Fake Testing",
@@ -7,6 +7,7 @@
    "reason": "URLError: <urlopen error [Errno -2] Name or service not known>",
    "since": "2026-11-30T19:21:43+00:00",
    "history": [
+    0,
     0,
     0,
     0,
@@ -42,6 +43,7 @@
     1,
     1,
     1,
+    1,
     1
    ]
   },
@@ -64,6 +66,7 @@
     1,
     1,
     1,
+    1,
     1
    ]
   },
@@ -73,6 +76,7 @@
    "reason": "",
    "since": "2026-11-30T19:21:43+00:00",
    "history": [
+    1,
     1,
     1,
     1,
